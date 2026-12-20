@@ -7,5 +7,6 @@ edition = "2024"
 actix-web = "4.20.0"
 serde = { version = "1.0.229", features = ["derive"] }
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
+thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["full"] }
 url = "2.5.9"

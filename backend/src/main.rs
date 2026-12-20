@@ -1,4 +1,5 @@
 mod base62;
+mod error;
 mod handlers;
 mod models;
 mod repository;

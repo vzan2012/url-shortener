@@ -1876,6 +1876,7 @@ dependencies = [
  "actix-web",
  "serde",
  "sqlx",
+ "thiserror",
  "tokio",
  "url",
 ]
