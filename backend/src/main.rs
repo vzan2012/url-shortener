@@ -10,8 +10,11 @@ use sqlx::sqlite::SqlitePoolOptions;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
+    let database_url = std::env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite://urls.db?mode=rwc".to_string());
+    let bind_addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| "127.0.0.1:8080".to_string());
+    
     let pool = SqlitePoolOptions::new()
-        .connect("sqlite://urls.db?mode=rwc")
+        .connect(&database_url)
         .await
         .expect("Failed to connect to the database");
 
@@ -28,7 +31,7 @@ async fn main() -> std::io::Result<()> {
             .service(handlers::shorten)
             .service(handlers::redirect)
     })
-    .bind(("127.0.0.1", 8080))?
+    .bind(bind_addr)?
     .run()
     .await
 }
