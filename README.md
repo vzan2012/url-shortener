@@ -16,6 +16,43 @@ Built while working through the "Design a URL Shortener" chapter of _System Desi
 
 Rust, actix-web, sqlx (SQLite), serde, thiserror, Docker
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser] -->|loads page| F["nginx :3000<br/>index.html + app.js"]
+    U -->|"POST /shorten, GET /code"| A["actix-web API :8080"]
+
+    subgraph Backend
+        A --> H[handlers]
+        H --> S["services<br/>URL validation"]
+        H --> C[("In-memory cache")]
+        H --> R[repository]
+        R --> D[("SQLite<br/>Docker volume")]
+    end
+```
+
+## Redirect flow
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant A as API
+    participant C as Cache
+    participant D as SQLite
+
+    B->>A: GET /abc
+    A->>C: get("abc")
+    alt cache hit
+        C-->>A: original URL
+    else cache miss
+        A->>D: SELECT original_url
+        D-->>A: original URL
+        A->>C: insert("abc", url)
+    end
+    A-->>B: 302 Location: original URL
+```
+
 ## Run with Docker
 
 ```bash
