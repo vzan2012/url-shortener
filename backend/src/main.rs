@@ -6,6 +6,7 @@ mod models;
 mod repository;
 mod services;
 
+use actix_cors::Cors;
 use actix_web::{App, HttpServer, web};
 use sqlx::sqlite::SqlitePoolOptions;
 
@@ -30,6 +31,7 @@ async fn main() -> std::io::Result<()> {
 
     HttpServer::new(move || {
         App::new()
+            .wrap(Cors::permissive())
             .app_data(pool_data.clone())
             .app_data(cache.clone())
             .service(handlers::health)
