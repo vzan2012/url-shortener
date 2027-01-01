@@ -10,5 +10,13 @@ services:
       - url_data:/data
     restart: unless-stopped
 
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
 volumes:
   url_data:

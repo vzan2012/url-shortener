@@ -71,6 +71,7 @@ backend/src/
   models.rs       request/response structs
   error.rs        custom error type
   base62.rs       ID to short code
+  cache.rs        in-memory cache
 ```
 
 ## Design notes
@@ -78,6 +79,17 @@ backend/src/
 - **302 vs 301:** 302 is used so every click reaches the server (useful for analytics later). 301 would be cached by browsers.
 - **Capacity:** 7 base-62 characters give about 3.5 trillion codes (62^7).
 - **Single server:** IDs come from the database. A multi-server setup would need a distributed ID generator (for example Snowflake).
+- **Cache:** Redirects check an in-memory `HashMap` before the database. The cache has no limit or expiry. A production version would use LRU(Least Recently Used) cache or Redis.
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repo and create a branch: `git checkout -b my-change`
+2. Make your change, then run `cargo fmt` and `cargo test`
+3. Open a pull request describing what you changed and why
+
+**Ideas:** click counts, link expiry, rate limiting, an LRU cache.
 
 ## Author
 
